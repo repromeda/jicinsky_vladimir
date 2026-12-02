@@ -4,9 +4,13 @@ Personal site of Mgr. Vladimir Jicinsky (psychologist, coach). Static, Czech, no
 
 ## Files
 
-- `index.html` - the live page. Single file: inline CSS, Google Fonts (Source Serif 4). Head has canonical, OG tags and JSON-LD (ProfessionalService + Person); keep them in sync with the page text (services, contact, address).
+- `index.html` - homepage: services grouped "Pro jednotlivce" / "Pro firmy a organizace" (teaser cards linking to the audience pages), about, clients, contact form (only here). Head has canonical, OG tags, JSON-LD (ProfessionalService + Person).
+- `pro-firmy.html`, `pro-jednotlivce.html` - audience pages with the full service text (served as /pro-firmy, /pro-jednotlivce). Each has its own title, description, canonical, og image, JSON-LD (WebPage + BreadcrumbList + Service). CTAs link to `/?tema=<option text>#kontakt`; site.js preselects the form topic. A service gets its own page once it has ~600+ words.
+- `style.css`, `site.js` - shared by all pages. Header nav is copied in each HTML file: change it in all three.
+- `<aside class="todo" hidden>` - "Doplnit:" notes for the owner. site.js shows them on any host except www.jicinskyvladimir.cz (previews, localhost). Remove each one when its text is written.
+- Keep head meta, JSON-LD and sitemap in sync with page text (services, contact, address).
 - `img/portrait.webp` - hero portrait (720x960, the largest original we have).
-- `og-image.jpg` - 1200x630 share image for LinkedIn/FB (portrait + name). After changing it, re-scrape in LinkedIn Post Inspector / FB Sharing Debugger.
+- `og-image.jpg`, `og-pro-firmy.jpg`, `og-pro-jednotlivce.jpg` - 1200x630 share images for LinkedIn/FB (portrait + name + lines; generator kept outside the repo, Pillow + Liberation Serif). After changing it, re-scrape in LinkedIn Post Inspector / FB Sharing Debugger.
 - `robots.txt`, `sitemap.xml` - bump `lastmod` when the content changes.
 - `404.html` - without it Pages serves the homepage with 200 for any URL (soft 404s).
 - `_redirects` - `/index-2` (old variant, deleted 2026-12-02, in git history) -> `/` 301.
