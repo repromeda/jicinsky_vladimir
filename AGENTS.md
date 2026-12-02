@@ -4,7 +4,7 @@ Personal site of Mgr. Vladimir Jicinsky (psychologist, coach). Static, Czech, no
 
 ## Files
 
-- `index.html` - homepage = front door: hero, two tiles (Pro jednotlivce / Pro firmy a organizace) linking to the audience pages, full "O mně", contact form (only here). Most text lives on the audience pages; client list only on /pro-firmy. "Brno" in title, description and dateline. Head has canonical, OG tags, JSON-LD (ProfessionalService + Person).
+- `index.html` - homepage = front door: hero, two tiles (Pro jednotlivce / Pro firmy a organizace) linking to the audience pages, full "O mně", contact form (only here). Most text lives on the audience pages; client list on both homepage and /pro-firmy. "Brno" in title, description and dateline. Head has canonical, OG tags, JSON-LD (ProfessionalService + Person).
 - `pro-firmy.html`, `pro-jednotlivce.html` - audience pages with the full service text (served as /pro-firmy, /pro-jednotlivce). Each has its own title, description, canonical, og image, JSON-LD (WebPage + BreadcrumbList + Service). CTAs link to `/?tema=<option text>#kontakt`; site.js preselects the form topic. A service gets its own page once it has ~600+ words.
 - `style.css`, `site.js` - shared by all pages. Header nav is copied in each HTML file: change it in all three.
 - `<aside class="todo" hidden>` - "Doplnit:" notes for the owner. site.js shows them on any host except www.jicinskyvladimir.cz (previews, localhost). Remove each one when its text is written.
