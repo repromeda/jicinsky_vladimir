@@ -53,6 +53,9 @@ class NbspTest(unittest.TestCase):
     def test_nbsp_before_tag(self):
         self.assertEqual(nbsp("<p>a <strong>x</strong></p>"), "<p>a&nbsp;<strong>x</strong></p>")
 
+    def test_nbsp_after_entity(self):
+        self.assertEqual(nbsp("<p>x&nbsp;v tom</p>"), "<p>x&nbsp;v&nbsp;tom</p>")
+
     def test_nbsp_idempotent(self):
         x = "<p>Jsem v Brně a pro firmy, s „námi“ i (s vámi)</p>"
         self.assertEqual(nbsp(nbsp(x)), nbsp(x))

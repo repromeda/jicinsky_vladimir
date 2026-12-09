@@ -15,7 +15,7 @@
   var form=document.getElementById('contact-form');
   if(!form)return;
   var topic=document.getElementById('f-tema');
-  // CTA on audience pages links to /?tema=<option text>#kontakt
+  // CTAs link to /o-mne?tema=<option text>#kontakt
   var want=new URLSearchParams(location.search).get('tema');
   if(want&&[].some.call(topic.options,function(o){return o.value===want;}))topic.value=want;
 

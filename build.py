@@ -5,7 +5,7 @@ from pathlib import Path
 INCLUDE = re.compile(r"<!--\s*include\s+([\w-]+)\s*-->")
 SKIP = re.compile(r"(<(head|script|style|textarea|pre|select)\b.*?</\2>)", re.S | re.I)
 # a tag passes through; a 1-3 letter word followed by a space and a word, quote, bracket or opening tag gets glued
-SHORT = re.compile(r"<[^>]+>|(?<![\w&#;])(\w{1,3}) (?=[\w„(]|<(?!/))")
+SHORT = re.compile(r"<[^>]+>|(?<![\w&#])(\w{1,3}) (?=[\w„(]|<(?!/))")
 
 
 def nbsp(html: str) -> str:
