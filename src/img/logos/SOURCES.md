@@ -2,7 +2,7 @@
 
 seznam.svg | https://upload.wikimedia.org/wikipedia/commons/6/6a/Seznam.cz_logo.svg | Wikimedia Commons
 innogy.svg | https://upload.wikimedia.org/wikipedia/commons/5/5f/Innogy_Logo.svg | old brand (innogy, now E.ON); current E.ON logo not fetched
-gas-storage.svg | https://www.gasstorage.cz/assets/img/logo.svg | company website header logo
+gas-storage.svg | https://www.czgs.cz/files/gasstoragecz-logo-bila.svg | Gas Storage CZ (czgs.cz) header logo; original is white-only, recoloured to #201e1d
 gasnet.png | https://upload.wikimedia.org/wikipedia/commons/8/85/GasNet_logo.png | PNG only (1810x1459), Wikimedia Commons
 o2.svg | https://upload.wikimedia.org/wikipedia/commons/1/1d/O2_Logo_2024.svg | 2024 O2 logo (wordmark only), Wikimedia Commons
 postova-banka.png | https://upload.wikimedia.org/wikipedia/commons/1/10/Po%C5%A1tov%C3%A1_banka_logo.png | PNG only (905x353), Wikimedia Commons
