@@ -1,33 +1,42 @@
 # jicinskyvladimir.cz
 
-Personal site of Mgr. Vladimir Jicinsky (psychologist, coach). Static, Czech, no build.
+Personal site of Mgr. Vladimir Jicinsky (psychologist, coach). Static, Czech, tiny Python build (stdlib only).
 
-## Files
+## Build and preview
 
-- `index.html` - homepage = front door: hero, two tiles (Pro jednotlivce / Pro firmy a organizace) linking to the audience pages, full "O mně", contact form (only here). Most text lives on the audience pages; client list on both homepage and /pro-firmy. "Brno" in title, description and dateline. Head has canonical, OG tags, JSON-LD (ProfessionalService + Person).
-- `pro-firmy.html`, `pro-jednotlivce.html` - audience pages with the full service text (served as /pro-firmy, /pro-jednotlivce). Each has its own title, description, canonical, og image, JSON-LD (WebPage + BreadcrumbList + Service). CTAs link to `/?tema=<option text>#kontakt`; site.js preselects the form topic. A service gets its own page once it has ~600+ words.
-- `style.css`, `site.js` - shared by all pages. Header nav is copied in each HTML file: change it in all three.
+- Sources in `src/`, shared blocks in `partials/` (header, footer, side-contact, logos, cta-band). Pages pull them with `<!-- include NAME -->`.
+- `python3 build.py` -> `public/` (gitignored, wiped each run). It also marks the current header nav link (`aria-current`) and glues words of 1-3 letters to the next word with `&nbsp;` (text only; skips tags, head, script, style, textarea, pre, select). `*.md` files are not copied.
+- Local preview: `python3 build.py && wrangler pages dev public` (clean URLs like on Pages). Rebuild after each change.
+- Tests: `python3 -m unittest discover tests` (build unit tests + checks on the built site: internal links and anchors, `?tema=` values vs form options, one h1, JSON-LD parses, form only on /o-mne, nav marking).
+
+## Pages
+
+- `/` (`src/index.html`) - front door only: hero + two doors (Pro jednotlivce light blue, Pro firmy dark blue) + contact row. JSON-LD ProfessionalService + Person (`#person`).
+- `/pro-firmy`, `/pro-jednotlivce` - audience pages, 3 columns: left sticky topic nav + page claim and contact pinned to the bottom; per service the text and numbered steps in the middle, "Pro koho" / "Co získáte" boxes right. /pro-firmy has the client logo strip under the intro. A service gets its own page once it has ~600+ words.
+- `/o-mne` - O mně, logo strip ("Reference"), contact section with the form (only place with the form). All CTAs link to `/o-mne?tema=<option text>#kontakt`; site.js preselects the topic. Old `/#kontakt` and `/#o-mne` links are forwarded by site.js.
+- `src/style.css`, `src/site.js` shared by all pages. Header nav lives once in `partials/header.html`.
 - `<aside class="todo" hidden>` - "Doplnit:" notes for the owner. site.js shows them on any host except www.jicinskyvladimir.cz (previews, localhost). Remove each one when its text is written.
 - Keep head meta, JSON-LD and sitemap in sync with page text (services, contact, address).
-- `img/portrait.webp` - hero portrait (720x960, the largest original we have).
-- `og-image.jpg`, `og-pro-firmy.jpg`, `og-pro-jednotlivce.jpg` - 1200x630 share images for LinkedIn/FB (portrait + name + lines; generator kept outside the repo, Pillow + Liberation Serif). After changing it, re-scrape in LinkedIn Post Inspector / FB Sharing Debugger.
-- `robots.txt`, `sitemap.xml` - bump `lastmod` when the content changes.
-- `404.html` - without it Pages serves the homepage with 200 for any URL (soft 404s).
-- `_redirects` - `/index-2` (old variant, deleted 2026-12-02, in git history) -> `/` 301.
+- `src/img/portrait.webp` - portrait (720x960, mirrored 2026-12-09 so he faces into the page; the og images keep the original direction because the photo is on their left).
+- `src/img/logos/` - client logos; `SOURCES.md` there lists where each came from. Show them only with Vladimír's consent.
+- `src/og-*.jpg` - 1200x630 share images (portrait + name + lines; Pillow + Liberation Serif, generator not in the repo). After changing, re-scrape in LinkedIn Post Inspector / FB Sharing Debugger.
+- `src/robots.txt`, `src/sitemap.xml` - bump `lastmod` when the content changes.
+- `src/404.html` - without it Pages serves the homepage with 200 for any URL (soft 404s).
+- `src/_redirects` - `/index-2` (old variant, deleted 2026-12-02, in git history) -> `/` 301.
 - No LinkedIn profile yet: add it as `sameAs` in the JSON-LD Person when it exists.
 - Google Search Console: not set up yet (planned after the SEO pass).
 
 ## Owner and workflow
 
-- Repo `repromeda/jicinsky_vladimir` (owner: repromeda). The owner edits via GitHub web upload ("Add files via upload" commits).
+- Repo `repromeda/jicinsky_vladimir` (owner: repromeda). The owner used to edit via GitHub web upload; since the build step, edit files in `src/` (uploading a finished HTML to the repo root does nothing).
 - Martin pushes as madbotcz (has push). `~/work/personal` includeIf sets the madbotcz ssh key, so plain `git push` works. Plain `gh` / `ssh -T` are mkicks (read-only here), use `ghp`.
 - `git pull` before editing, the owner commits on GitHub too.
 
 ## Deploy (Cloudflare Pages)
 
 - Project `jicinsky-vladimir` in the owner's Cloudflare account (Martin = Administrator, via the personal cloudflare MCP).
-- Git-connected: push to `main` = production deploy (~1 min), other branches = preview URLs. No build command, serves the repo root.
-- So EVERY file in the repo is public, this one included (`/AGENTS.md`). No secrets or private notes here.
+- Git-connected: push to `main` = production deploy (~1 min), other branches = preview URLs. Needs build command `python3 build.py`, output directory `public`. NOT SET YET (2026-12-09): Pages still serves the repo root. Change the Pages settings before merging the src/ layout to `main`, or the live site 404s. Update this line once done.
+- Once the settings are switched, only `public/` is served, so AGENTS.md and docs/ stop being public. Still no secrets in the repo (it can be made public).
 
 ## DNS
 
