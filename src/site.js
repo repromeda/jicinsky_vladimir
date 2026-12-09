@@ -48,3 +48,14 @@
     }).finally(function(){submit.disabled=false;submit.textContent=label;});
   });
 })();
+
+// old homepage anchors (shared links) moved to /o-mne
+if(location.pathname==='/'&&(location.hash==='#kontakt'||location.hash==='#o-mne'))location.replace('/o-mne'+location.search+location.hash);
+
+// left topic nav: highlight the section in view
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));if(!links.length)return;
+  var map={};links.forEach(function(a){var el=document.getElementById(a.getAttribute('href').slice(1));if(el)map[el.id]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('active');});var a=map[e.target.id];if(a){a.classList.add('active');a.scrollIntoView({block:'nearest',inline:'nearest'});}}});},{rootMargin:'-30% 0px -60% 0px'});
+  Object.keys(map).forEach(function(id){io.observe(document.getElementById(id));});
+})();
