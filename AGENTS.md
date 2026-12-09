@@ -35,8 +35,8 @@ Personal site of Mgr. Vladimir Jicinsky (psychologist, coach). Static, Czech, ti
 ## Deploy (Cloudflare Pages)
 
 - Project `jicinsky-vladimir` in the owner's Cloudflare account (Martin = Administrator, via the personal cloudflare MCP).
-- Git-connected: push to `main` = production deploy (~1 min), other branches = preview URLs. Needs build command `python3 build.py`, output directory `public`. NOT SET YET (2026-12-09): Pages still serves the repo root. Change the Pages settings before merging the src/ layout to `main`, or the live site 404s. Update this line once done.
-- Once the settings are switched, only `public/` is served, so AGENTS.md and docs/ stop being public. Still no secrets in the repo (it can be made public).
+- Git-connected: push to `main` = production deploy (~1 min), other branches = preview URLs. Build command `python3 build.py`, output directory `public` (set via API 2026-12-09; before that no build, repo root served). The live site keeps the last `main` deploy until the next push to `main`.
+- Only `public/` is served, so AGENTS.md and docs/ are not public. Still no secrets in the repo (it can be made public).
 
 ## DNS
 
