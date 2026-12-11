@@ -10,7 +10,6 @@
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
   // "add text here" notes: visible on previews and localhost, never on the live domain
-  if(location.hostname!=='www.jicinskyvladimir.cz')document.querySelectorAll('.todo').forEach(function(t){t.hidden=false;});
 
   var form=document.getElementById('contact-form');
   if(!form)return;

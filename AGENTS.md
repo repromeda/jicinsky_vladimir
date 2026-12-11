@@ -15,7 +15,6 @@ Personal site of Mgr. Vladimir Jicinsky (psychologist, coach). Static, Czech, ti
 - `/pro-firmy`, `/pro-jednotlivce` - audience pages, 3 columns: left sticky topic nav + page claim and contact pinned to the bottom; per service the text and numbered steps in the middle, "Pro koho" / "Co získáte" boxes right. /pro-firmy has the client logo strip under the intro. A service gets its own page once it has ~600+ words.
 - `/o-mne` - O mně, logo strip ("Reference"), contact section with the form (only place with the form). All CTAs link to `/o-mne?tema=<option text>#kontakt`; site.js preselects the topic. Old `/#kontakt` and `/#o-mne` links are forwarded by site.js.
 - `src/style.css`, `src/site.js` shared by all pages. Header nav lives once in `partials/header.html`.
-- `<aside class="todo" hidden>` - "Doplnit:" notes for the owner. site.js shows them on any host except www.jicinskyvladimir.cz (previews, localhost). Remove each one when its text is written.
 - Keep head meta, JSON-LD and sitemap in sync with page text (services, contact, address).
 - `src/img/portrait.webp` - portrait (720x960, mirrored 2026-12-09 so he faces into the page; the og images keep the original direction because the photo is on their left).
 - `src/img/logos/` - client logos; `SOURCES.md` there lists where each came from. Show them only with Vladimír's consent.
