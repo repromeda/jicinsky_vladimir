@@ -19,7 +19,7 @@ Personal site of Mgr. Vladimir Jicinsky (psychologist, coach). Static, Czech, ti
 - `src/img/portrait-hero.webp` (homepage desktop), `portrait-hero-m.webp` (homepage <=860px), `portrait-about.webp` (/o-mne) - the portrait with the curvy shape baked in, transparent background (rendered from portrait.webp with headless Chrome and the old CSS border-radius). CSS only adds the drop shadow.
 - `src/img/portrait.webp` - original rectangle, used by JSON-LD; source for the shaped ones (600x800, ~33 kB; shown at most 300px wide, mirrored 2026-12-09 so he faces into the page; the og images keep the original direction because the photo is on their left).
 - `src/img/logos/` - client logos, shown 30px high: keep each file small (raster ~90px high, heavy SVGs rasterized, e.g. msk); `SOURCES.md` there lists where each came from. Show them only with Vladimír's consent.
-- `src/og-*.jpg` - 1200x630 share images (portrait + name + lines; Pillow + Liberation Serif, generator not in the repo). After changing, re-scrape in LinkedIn Post Inspector / FB Sharing Debugger.
+- `src/og-*.jpg` - 1200x630 share images (portrait + name + lines, last line "Brno · osobně i online" after a 16px gap; Pillow + Liberation Serif, regular 32px lines 46px apart, ink #444141; generator not in the repo). After changing, re-scrape in LinkedIn Post Inspector / FB Sharing Debugger.
 - `src/robots.txt`, `src/sitemap.xml` - bump `lastmod` when the content changes.
 - `src/404.html` - without it Pages serves the homepage with 200 for any URL (soft 404s).
 - `src/_redirects` - `/index-2` (old variant, deleted 2026-12-02, in git history) -> `/` 301.
