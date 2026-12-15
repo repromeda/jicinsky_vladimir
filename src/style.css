@@ -73,7 +73,7 @@ a:hover{color:var(--a800)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,24vw,300px);grid-template-rows:auto auto auto auto 1fr;column-gap:clamp(32px,4.5vw,56px);margin-top:clamp(24px,3.5vw,40px)}
 .hero-grid>*{grid-column:1}
 .hero-photo{grid-column:2;grid-row:1/-1;align-self:start;margin:0}
-.hero-photo img{width:100%;aspect-ratio:10/11;object-fit:cover;object-position:50% 22%;border-radius:58% 42% 47% 53% / 44% 52% 48% 56%;filter:drop-shadow(0 4px 12px color-mix(in srgb,#2d2b2b 16%,transparent))}
+.hero-photo img{width:100%;height:auto;filter:drop-shadow(0 4px 12px color-mix(in srgb,#2d2b2b 16%,transparent))}
 .lead{font-size:var(--fs-lead);line-height:1.6;max-width:56ch;color:var(--n900)}
 .hero-text{margin-top:var(--s5);color:var(--n800)}
 .service-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2);margin-top:var(--s6)}
@@ -210,7 +210,6 @@ textarea.input{min-height:128px;resize:vertical}
   .hero-grid{display:block}
   .hero-photo{float:right;width:clamp(112px,34vw,168px);margin:4px 0 var(--s3) var(--s4);shape-outside:circle(50%)}
   .hero-photo{shape-outside:ellipse(50% 50%)}
-  .hero-photo img{aspect-ratio:1/1;border-radius:62% 38% 54% 46% / 48% 58% 42% 52%;object-position:50% 18%}
   .hero-cta,.service-links{clear:both}
   .dateline .opt{display:none}
   .about-cols{columns:1}
@@ -305,7 +304,7 @@ body:has(.layout) .site-header .wrap,body:has(.layout) .site-footer .wrap{max-wi
 .panel:has(.about-photo)>h1,.panel:has(.about-photo)>.about-sub{grid-column:1}
 .panel:has(.about-photo)>h1{justify-self:start}
 .about-photo{grid-column:2;grid-row:1/3;width:clamp(120px,14vw,180px);margin:0}
-.about-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:58% 42% 47% 53% / 44% 52% 48% 56%;filter:drop-shadow(0 4px 12px color-mix(in srgb,#2d2b2b 16%,transparent))}
+.about-photo img{width:100%;height:auto;filter:drop-shadow(0 4px 12px color-mix(in srgb,#2d2b2b 16%,transparent))}
 .panel:has(.about-photo) .about-cols{grid-column:1/-1}
 
 /* homepage doors: full width under the hero, five equal tiles (2 + 3) */
