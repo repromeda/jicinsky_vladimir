@@ -60,13 +60,10 @@ a:hover{color:var(--a800)}
 .nav-links a:not(.btn){color:var(--ink);text-decoration:none;font-size:16px;padding:8px 0;white-space:nowrap}
 .nav-links a:not(.btn):hover{color:var(--a700)}
 .menu-btn{display:none;align-items:center;justify-content:center;width:48px;height:48px;margin-right:-10px;padding:0;background:none;border:0;color:var(--ink);cursor:pointer;border-radius:var(--radius)}
-.menu-btn span{position:relative;display:block;width:22px;height:1.5px;background:currentColor;transition:background-color .2s ease}
-.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:22px;height:1.5px;background:currentColor;transition:transform .2s ease}
-.menu-btn span::before{transform:translateY(-7px)}
-.menu-btn span::after{transform:translateY(7px)}
-.menu-btn[aria-expanded="true"] span{background:transparent}
-.menu-btn[aria-expanded="true"] span::before{transform:rotate(45deg)}
-.menu-btn[aria-expanded="true"] span::after{transform:rotate(-45deg)}
+/* inline SVG stroke, not background: forced dark mode lightens it like text, so it stays visible */
+.menu-btn path{transition:opacity .2s ease}
+.menu-btn .i-close,.menu-btn[aria-expanded="true"] .i-menu{opacity:0}
+.menu-btn[aria-expanded="true"] .i-close{opacity:1}
 
 /* hero */
 .hero{padding-top:clamp(28px,5vw,56px)}
