@@ -12,6 +12,6 @@ sako.svg | https://www.sako.cz/themes/custom/sako/logo.svg | company website hea
 tenza.png | https://www.tenza-energo.cz/wp-content/themes/tenza-theme/img/logo.png | TENZA ENERGO (tenza-energo.cz) header logo, PNG only and only 98x48 (below 300px; no larger or SVG version found); assumes Tenza = Tenza energo
 dpmb.svg | https://www.dpmb.cz/themes/custom/dpmb/logo.svg | company website header logo
 bonatrans.png | https://www.ghh-bonatrans.com/pcs/pcs_layout/logo-footer2025.png | current brand GHH-BONATRANS, PNG only (472x73), WHITE text on transparent (footer logo), invisible on white background; no SVG/dark variant found
-teva.svg | https://upload.wikimedia.org/wikipedia/commons/1/19/Teva_logo.svg | Wikimedia Commons
+teva.svg | https://logotyp.us/logo/teva/ (file/teva.svg, viewBox cropped to the drawing) | logotyp.us
 skanska.svg | https://upload.wikimedia.org/wikipedia/commons/c/c2/Skanska_logo.svg | Wikimedia Commons
 ceps.svg | https://upload.wikimedia.org/wikipedia/commons/3/3c/Logo_%C4%8CEPS.svg | Wikimedia Commons (cs wiki logo)
