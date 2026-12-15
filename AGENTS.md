@@ -43,5 +43,5 @@ Personal site of Mgr. Vladimir Jicinsky (psychologist, coach). Static, Czech, ti
 
 - At Regzone (registrar's DNS); only the owner has the login.
 - `www` CNAME -> `jicinsky-vladimir.pages.dev` (custom domain active in Pages).
-- Bare `jicinskyvladimir.cz` has no record and doesn't resolve. Open issue. Fix: redirect at Regzone, or move the zone to Cloudflare and add the bare domain to Pages.
+- Bare `jicinskyvladimir.cz` has no record and doesn't resolve. Fix in progress (2026-12-15): zone `jicinskyvladimir.cz` created in the owner's Cloudflare account (pending), records copied (MX, 2 TXT, www CNAME proxied) + proxied AAAA `100::` on the bare domain and a Single Redirect 301 bare -> `https://www.jicinskyvladimir.cz` + path, query kept. Waiting for Tereza (Regzone login): 1) turn off DNSSEC (DS is live at the .cz registry), wait ~2 h, 2) NS -> `carmelo.ns.cloudflare.com`, `hazel.ns.cloudflare.com`. After activation: check web + mail, turn DNSSEC on in Cloudflare and send her the DS record.
 - Mail is Google Workspace (MX `1 smtp.google.com`) + 2 google-site-verification TXT. Copy them first if DNS ever moves.
