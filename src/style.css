@@ -119,7 +119,7 @@ a:hover{color:var(--a800)}
 /* audience pages */
 .page-hero{padding-top:clamp(28px,5vw,56px)}
 .crumbs a{color:inherit}
-.page-hero h1{font-size:var(--fs-h1);font-weight:600;line-height:1.12;letter-spacing:-.02em;max-width:24ch;margin-top:var(--s3)}
+.page-hero h1{font-size:var(--fs-h1);font-weight:600;line-height:1.12;letter-spacing:-.02em;margin-top:var(--s3)}
 .page-hero .lead{margin-top:var(--s4)}
 .intro{max-width:68ch;margin-top:var(--s5);color:var(--n800)}
 .intro p+p{margin-top:var(--s3)}
@@ -339,7 +339,10 @@ body:has(.layout) .site-header .wrap,body:has(.layout) .site-footer .wrap{max-wi
 }
 
 @media (min-width:1181px){
-  .logos{grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--s5) var(--s4)} /* 15 logos in 2 rows */
+  /* 15 logos in 2 rows: 8 on top, the 7 below spread over the same width (56 = 8 x 7 tracks) */
+  .logos{grid-template-columns:repeat(56,minmax(0,1fr));gap:var(--s5) 0}
+  .logos li{grid-column:span 7;padding-inline:8px}
+  .logos li:nth-child(n+9){grid-column:span 8}
   .logos img{max-width:100%}
 }
 @media (max-width:1180px){
