@@ -11,13 +11,13 @@ Personal site of Mgr. Vladimir Jicinsky (psychologist, coach). Static, Czech, ti
 
 ## Pages
 
-- `/` (`src/index.html`) - front door only: hero + two doors (Pro jednotlivce light blue, Pro firmy dark blue) + contact row. JSON-LD ProfessionalService + Person (`#person`).
+- `/` (`src/index.html`) - front door only: h1 is the small label "Psycholog a kouč v Brně" (for search), the big slogan above the claim is a `p.hero-title`; hero + two doors (Pro jednotlivce light blue, Pro firmy dark blue) + contact row. JSON-LD ProfessionalService + Person (`#person`).
 - `/pro-firmy`, `/pro-jednotlivce` - audience pages, 3 columns: left sticky topic nav + page claim and contact pinned to the bottom; per service the text and numbered steps in the middle, "Pro koho" / "Co získáte" boxes right. /pro-firmy has the client logo strip under the intro. A service gets its own page once it has ~600+ words.
 - `/o-mne` - O mně, logo strip ("Reference"), contact section with the form (only place with the form). All CTAs link to `/o-mne?tema=<option text>#kontakt`; site.js preselects the topic. Old `/#kontakt` and `/#o-mne` links are forwarded by site.js.
 - `src/style.css`, `src/site.js` shared by all pages. Header nav lives once in `partials/header.html`. Footer (`partials/footer.html`) carries the contacts on every page: name + "více o mně", phone, email, address linked to Google Maps (same link as the address in the /o-mne contact). Homepage service tiles: five equal widths, max two lines, font scales with the tile (`.doors` is a size container); check "Řešení konfliktů v týmech" after any change there.
 - Keep head meta, JSON-LD and sitemap in sync with page text (services, contact, address).
 - `src/img/portrait.webp` - portrait (720x960, mirrored 2026-12-09 so he faces into the page; the og images keep the original direction because the photo is on their left).
-- `src/img/logos/` - client logos; `SOURCES.md` there lists where each came from. Show them only with Vladimír's consent.
+- `src/img/logos/` - client logos, shown 30px high: keep each file small (raster ~90px high, heavy SVGs rasterized, e.g. msk); `SOURCES.md` there lists where each came from. Show them only with Vladimír's consent.
 - `src/og-*.jpg` - 1200x630 share images (portrait + name + lines; Pillow + Liberation Serif, generator not in the repo). After changing, re-scrape in LinkedIn Post Inspector / FB Sharing Debugger.
 - `src/robots.txt`, `src/sitemap.xml` - bump `lastmod` when the content changes.
 - `src/404.html` - without it Pages serves the homepage with 200 for any URL (soft 404s).
@@ -35,6 +35,7 @@ Personal site of Mgr. Vladimir Jicinsky (psychologist, coach). Static, Czech, ti
 
 - Project `jicinsky-vladimir` in the owner's Cloudflare account (Martin = Administrator, via the personal cloudflare MCP).
 - Git-connected: push to `main` = production deploy (~1 min), other branches = preview URLs. Build command `python3 build.py`, output directory `public` (set via API 2026-12-09; before that no build, repo root served). The live site keeps the last `main` deploy until the next push to `main`.
+- `functions/_middleware.js`: every `*.pages.dev` host (production alias and branch previews) asks for HTTP Basic auth, any username, password = Pages secret `PREVIEW_PASSWORD` (set for production and preview, value known to Martin). Keeps the duplicate off Google. Locally `.dev.vars` (gitignored). The custom domain is not affected.
 - Only `public/` is served, so AGENTS.md and docs/ are not public. Still no secrets in the repo (it can be made public).
 
 ## DNS

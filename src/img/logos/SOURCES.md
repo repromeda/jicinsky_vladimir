@@ -6,7 +6,7 @@ gas-storage.svg | https://www.czgs.cz/files/gasstoragecz-logo-bila.svg | Gas Sto
 gasnet.png | https://upload.wikimedia.org/wikipedia/commons/8/85/GasNet_logo.png | PNG only (1810x1459), Wikimedia Commons
 o2.svg | https://upload.wikimedia.org/wikipedia/commons/1/1d/O2_Logo_2024.svg | 2024 O2 logo (wordmark only), Wikimedia Commons
 postova-banka.png | https://upload.wikimedia.org/wikipedia/commons/1/10/Po%C5%A1tov%C3%A1_banka_logo.png | PNG only (905x353), Wikimedia Commons
-msk.svg | https://upload.wikimedia.org/wikipedia/commons/f/fa/Moravian-Silesian_Region_CoA_CZ.svg | coat of arms of Moravskoslezsky kraj, not the corporate logo (207 KB)
+msk.png | https://upload.wikimedia.org/wikipedia/commons/f/fa/Moravian-Silesian_Region_CoA_CZ.svg | coat of arms of Moravskoslezsky kraj, not the corporate logo; rasterized to 90px high (the SVG was 207 KB)
 witte.svg | https://upload.wikimedia.org/wikipedia/commons/2/27/Witte_Automotive_logo.svg | Wikimedia Commons
 sako.svg | https://www.sako.cz/themes/custom/sako/logo.svg | company website header logo
 tenza.png | https://www.tenza-energo.cz/wp-content/themes/tenza-theme/img/logo.png | TENZA ENERGO (tenza-energo.cz) header logo, PNG only and only 98x48 (below 300px; no larger or SVG version found); assumes Tenza = Tenza energo
