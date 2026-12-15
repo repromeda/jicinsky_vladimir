@@ -24,7 +24,7 @@ Personal site of Mgr. Vladimir Jicinsky (psychologist, coach). Static, Czech, ti
 - `src/404.html` - without it Pages serves the homepage with 200 for any URL (soft 404s).
 - `src/_redirects` - `/index-2` (old variant, deleted 2026-12-02, in git history) -> `/` 301.
 - No LinkedIn profile yet: add it as `sameAs` in the JSON-LD Person when it exists.
-- Google Search Console: not set up yet (planned after the SEO pass).
+- Google Search Console: URL-prefix property https://www.jicinskyvladimir.cz/ (Martin, 2026-12-15), verified by the `google-site-verification` meta tag in `src/index.html`. Do not remove the tag until the property is verified another way (plan: Domain property via TXT once DNS is in Cloudflare). Google Business Profile created 2026-12-15.
 
 ## Owner and workflow
 
