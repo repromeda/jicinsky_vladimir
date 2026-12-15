@@ -5,7 +5,7 @@ Personal site of Mgr. Vladimir Jicinsky (psychologist, coach). Static, Czech, ti
 ## Build and preview
 
 - Sources in `src/`, shared blocks in `partials/` (header, footer, side-contact, logos, cta-band). Pages pull them with `<!-- include NAME -->`.
-- `python3 build.py` -> `public/` (gitignored, wiped each run). It also marks the current header nav link (`aria-current`) and glues words of 1-3 letters to the next word with `&nbsp;` (text only; skips tags, head, script, style, textarea, pre, select). `*.md` files are not copied.
+- `python3 build.py` -> `public/` (gitignored, wiped each run). It also marks the current header nav link (`aria-current`) and glues words of 1-3 letters to the next word with `&nbsp;` (text only; skips tags, head, script, style, textarea, pre, select). `*.md` files are not copied. Other files (images, css, js) are hard-linked, not copied: one copy on disk, so an edit in `src/` shows in `public/` without a rebuild (unless the editor saves by replacing the file). HTML still needs a rebuild.
 - Local preview: `python3 build.py && wrangler pages dev public` (clean URLs like on Pages). Rebuild after each change.
 - Tests: `python3 -m unittest discover tests` (build unit tests + checks on the built site: internal links and anchors, `?tema=` values vs form options, one h1, JSON-LD parses, form only on /o-mne, nav marking).
 

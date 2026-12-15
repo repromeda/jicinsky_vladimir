@@ -1,5 +1,5 @@
 """Build the site: src/ -> public/ with <!-- include NAME --> from partials/. Stdlib only."""
-import re, shutil, sys
+import os, re, shutil, sys
 from pathlib import Path
 
 INCLUDE = re.compile(r"<!--\s*include\s+([\w-]+)\s*-->")
@@ -52,8 +52,11 @@ def build(src: Path = Path("src"), partials: Path = Path("partials"), out: Path 
         dst.parent.mkdir(parents=True, exist_ok=True)
         if f.suffix == ".html":
             dst.write_text(render(f.read_text(encoding="utf-8"), partials, url_of(rel)), encoding="utf-8")
-        else:
-            shutil.copy2(f, dst)
+        else:  # hard link: src/ stays the only copy of images, css and js (wrangler ignores symlinks)
+            try:
+                os.link(f, dst)
+            except OSError:
+                shutil.copy2(f, dst)
         n += 1
     print(f"built {n} files -> {out}/")
 
